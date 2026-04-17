@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  employee-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: employee-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - employee-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/v1/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ── Optional MySQL (comment H2 in application.yml and use this) ─────────────
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: employee-mysql
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: rootpassword
+  #     MYSQL_DATABASE: employeesdb
+  #     MYSQL_USER: employee_user
+  #     MYSQL_PASSWORD: employee_pass
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #   networks:
+  #     - employee-net
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+networks:
+  employee-net:
+    driver: bridge
+
+# volumes:
+#   mysql_data:

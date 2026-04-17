@@ -1,0 +1,117 @@
+# ==========================================
+# Employee Service - Maven / Spring Boot 
+# ==========================================
+
+# 1. Archivos compilados y de empaquetado
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# 2. Crash logs de Java
+hs_err_pid*
+replay_pid*
+
+# 3. Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# 4. MapStruct / Lombok (Aunque suelen ir a target/, es buena práctica)
+.apt_generated/
+.apt_generated_tests/
+.factorypath
+
+# 5. Logs (Aplicación)
+*.log
+logs/
+*/logs/*
+
+# ==========================================
+# Entornos Locales / Seguridad
+# ==========================================
+
+# Archivos de variables de entorno y secrets
+.env
+.env.local
+.env.*
+*.local
+application-local.yml
+application-dev.properties
+secrets.json
+
+# ==========================================
+# IDEs y Editores
+# ==========================================
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# Visual Studio Code / Cursor
+.vscode/
+*.code-workspace
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# ==========================================
+# Sistemas Operativos
+# ==========================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Linux
+*~
+.directory

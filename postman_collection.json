@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Employee Service API",
+    "description": "Postman collection for Employee Service — Invex technical assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "admin", "type": "string" },
+      { "key": "password", "value": "admin123", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1", "type": "string" },
+    { "key": "employeeId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"] }
+      }
+    },
+    {
+      "name": "Get Employee by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Employees (bulk)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"] },
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"firstName\": \"Juan\",\n    \"secondName\": \"Carlos\",\n    \"paternalSurname\": \"García\",\n    \"maternalSurname\": \"López\",\n    \"age\": 30,\n    \"gender\": \"M\",\n    \"birthDate\": \"15-06-1993\",\n    \"position\": \"Software Engineer\",\n    \"active\": true\n  },\n  {\n    \"firstName\": \"María\",\n    \"paternalSurname\": \"Hernández\",\n    \"maternalSurname\": \"Pérez\",\n    \"age\": 27,\n    \"gender\": \"F\",\n    \"birthDate\": \"20-03-1997\",\n    \"position\": \"QA Engineer\",\n    \"active\": true\n  }\n]"
+        }
+      }
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Juan\",\n  \"paternalSurname\": \"García\",\n  \"age\": 31,\n  \"gender\": \"M\",\n  \"birthDate\": \"15-06-1993\",\n  \"position\": \"Senior Software Engineer\",\n  \"active\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Search Employees by Name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/employees/search?name=Juan",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "search"],
+          "query": [{ "key": "name", "value": "Juan" }]
+        }
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/actuator/health", "host": ["{{baseUrl}}"], "path": ["actuator", "health"] }
+      }
+    }
+  ]
+}
